@@ -38,8 +38,8 @@ jobs:
           persist-credentials: false
       - run: |
           srv=https://github.com/koalaman/shellcheck
-          sum=8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198
-          ver=0.11.0
+          sum=28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754
+          ver=0.12.0
           txz=shellcheck-v$ver.linux.x86_64.tar.xz
           curl \
             --fail \

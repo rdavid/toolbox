@@ -4,22 +4,26 @@
 # Publishes README.adoc as the project website. The build job renders the page
 # with asciidoctor and the pages-build attribute, which enables the web-only
 # blocks in the source. The deploy job holds the elevated permissions, so the
-# build job runs with read access only.
+# build job runs with read access only. Pull requests run the build alone, so
+# a broken page fails before the merge, and only master deploys. Each ref has
+# its own concurrency group, so a pull request never waits on a deployment.
 ---
 name: pages
 'on':
-  push:
-    branches: [master]
-    paths:
+  pull_request:
+    paths: &paths
       - README.adoc
       - .github/pages/**
       - .github/workflows/pages.yml
+  push:
+    branches: [master]
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 defaults:
   run:
     shell: sh
@@ -40,13 +44,17 @@ jobs:
             --attribute docinfo=private \
             --attribute docinfodir=.github/pages \
             --attribute pages-build \
+            --failure-level WARN \
             --out-file _site/index.html \
             README.adoc
-      - uses: actions/configure-pages@v6.0.0
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     permissions:
       id-token: write

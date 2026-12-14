@@ -46,7 +46,7 @@ jobs:
             }}
       - run: |
           srv=https://github.com/siderolabs/conform
-          ver=0.1.0-alpha.31
+          ver=0.1.0-alpha.33
           bin=conform-linux-amd64
           curl \
             --fail \
