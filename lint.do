@@ -12,7 +12,7 @@
 #
 # Shellcheck cannot infer the shell without a shebang, follow the sourced
 # file, or see variables it reads:
-#  shellcheck shell=sh disable=SC1091,SC2034
+#  shellcheck disable=SC1091,SC2034 shell=sh
 redo-ifchange \
 	./.conform.yaml \
 	./.github/*.yml \
@@ -22,9 +22,7 @@ redo-ifchange \
 	./AGENTS.md \
 	./app/* \
 	./README.adoc
-readonly \
-	BASE_APP_VERSION=0.9.20261127 \
-	BASE_MIN_VERSION=0.9.20260707
+readonly BASE_APP_VERSION=0.9.20261215
 . base.sh
 cmd_runif actionlint
 cmd_runif agent-rules-lint --warnings-as-errors .
