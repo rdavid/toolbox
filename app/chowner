@@ -13,7 +13,7 @@
 # and warns about local:
 #  shellcheck disable=SC1091,SC2034,SC2039,SC3043
 readonly \
-	BASE_APP_VERSION=0.9.20261107 \
+	BASE_APP_VERSION=0.9.20261215 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 
@@ -38,7 +38,11 @@ clean() {
 			\) 2>&1
 	) || die "$lst"
 	[ -z "$lst" ] && return
-	cnt="$(printf %s\\n "$lst" | wc -l | xargs)" || die Something went wrong.
+	cnt=$(
+		printf '%s\n' "$lst" |
+			wc -l |
+			xargs
+	) || die Something went wrong.
 	msg="Remove the following files:
 $lst
 Total $cnt files"
