@@ -33,7 +33,7 @@ BASE_APP_USAGE="$(
 	exit $err
 }
 readonly \
-	BASE_APP_VERSION=0.9.20261127 \
+	BASE_APP_VERSION=0.9.20261215 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 
@@ -157,7 +157,7 @@ process() {
 			-e 's/^ *//' \
 			"$BASE_WIP"/audio.srt |
 		paste -d ' ' -s - |
-			tolog
+		tolog
 }
 
 # Extracts the clip's audio as 16 kHz mono WAV, which whisper-cli expects,
