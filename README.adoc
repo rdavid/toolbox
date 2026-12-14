@@ -37,7 +37,7 @@
 :url-tombi: https://tombi-toml.github.io/tombi/
 :url-typos: https://github.com/crate-ci/typos
 :url-vale: https://vale.sh
-:url-whisper: https://github.com/ggml-org/whisper.cpp
+:url-whisper: https://ggml.ai/whisper.cpp/
 :url-yamllint: https://yamllint.readthedocs.io
 :url-yt-dlp: https://github.com/yt-dlp/yt-dlp
 :url-zizmor: https://docs.zizmor.sh/
