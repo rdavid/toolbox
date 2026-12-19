@@ -2,19 +2,24 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Runs redo on the macOS runners only. Ubuntu lacks a redo package, so the
-# Linux legs are covered by the dedicated lint workflows instead. The matrix
-# does not fail fast, so one failing runner never hides the results of the
-# others.
+# Linux legs are covered by the dedicated lint workflows instead. The path
+# filter mirrors the redo-ifchange inputs of lint.do, so any file the default
+# target reads triggers the job. Homebrew skips its auto-update, which fetches
+# every tap before the install and adds minutes to each leg. The matrix does
+# not fail fast, so one failing runner never hides the results of the others.
 ---
 name: test
 'on':
   pull_request:
     paths: &paths
       - '**/*.do'
-      - app/**
-      - cfg/**
+      - '*.toml'
+      - .conform.yaml
+      - .github/*.yml
+      - .github/workflows/*.yml
+      - AGENTS.md
       - README.adoc
-      - .github/workflows/test.yml
+      - app/**
   push:
     branches: [master]
     paths: *paths
@@ -43,7 +48,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: |
+      - env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: |
           brew install \
             rdavid/tap/goredo \
             rdavid/tap/shellbase
