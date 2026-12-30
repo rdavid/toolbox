@@ -20,7 +20,7 @@ export \
 	LC_ALL=en_US.UTF-8 \
 	PATH="$PATH":/usr/local/bin
 readonly \
-	BASE_APP_VERSION=0.9.20261127 \
+	BASE_APP_VERSION=0.9.20261230 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 
@@ -111,14 +111,24 @@ convert() {
 download() {
 	cmd_run yt-dlp \
 		$CKS_PARAM \
-		--add-metadata \
 		--batch-file="$SRC" \
+		--concurrent-fragments 4 \
 		--download-archive "$ARC" \
-		--format bestvideo+bestaudio \
+		--embed-chapters \
+		--embed-metadata \
+		--embed-subs \
+		--embed-thumbnail \
+		--file-access-retries 10 \
+		--format 'bestvideo*+bestaudio/best' \
+		--format-sort res \
 		--js-runtimes deno \
-		--merge-output-format mp4 \
+		--merge-output-format mkv \
 		--output "$VID/%(uploader)s-%(upload_date)s-%(title)s.%(ext)s" \
-		--playlist-reverse
+		--playlist-reverse \
+		--retry-sleep http:exp=1:120 \
+		--sponsorblock-mark sponsor \
+		--sub-langs 'en.*,he.*' \
+		--trim-filenames 120
 	isempty "$VID" || return 0
 	cya No new videos were downloaded.
 }

@@ -32,6 +32,7 @@
 :url-shellcheck: https://www.shellcheck.net
 :url-shfmt: https://pkg.go.dev/mvdan.cc/sh/v3
 :url-speed: https://github.com/sivel/speedtest-cli
+:url-sponsorblock: https://sponsor.ajay.app
 :url-tap: https://rdavid.github.io/homebrew-tap/
 :url-test: https://github.com/rdavid/toolbox/actions/workflows/test.yml
 :url-tombi: https://tombi-toml.github.io/tombi/
@@ -140,6 +141,12 @@ The name stands for Transmission Remote Updater.
 It can run under `cron`.
 * {url-app}ydata[`ydata`] wraps {url-yt-dlp}[`yt-dlp`]: it downloads,
 converts, renames, and stores media, and skips videos it already downloaded.
+It picks the highest-quality video and audio at any resolution and merges
+them into MKV.
+It embeds chapters, metadata, English and Hebrew subtitles, and the
+thumbnail, and marks sponsor segments as chapters with
+{url-sponsorblock}[SponsorBlock].
+It retries interrupted downloads and trims long file names.
 It can run under `cron`.
 
 == Install
