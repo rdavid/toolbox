@@ -43,7 +43,7 @@
 :url-yt-dlp: https://github.com/yt-dlp/yt-dlp
 :url-zizmor: https://docs.zizmor.sh/
 
-= Toolbox
+= image:.github/pages/favicon.svg[favicon,24] toolbox
 
 // The width is set to 77 characters, and the height is 7 lines. An ASCII art
 // generator is used with the specific font Roman:
